@@ -1,0 +1,9 @@
+/* Minimal global styles - Material UI CssBaseline handles most resets */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
