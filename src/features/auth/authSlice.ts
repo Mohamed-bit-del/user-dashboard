@@ -118,8 +118,7 @@ const authSlice = createSlice({
       })
       .addCase(
         login.fulfilled,
-        (state, action: PayloadAction<{ tokens: Tokens }>,
-        ) => {
+        (state, action: PayloadAction<{ tokens: Tokens }>) => {
           state.loading = false;
           state.error = null;
           state.tokens = action.payload.tokens;
