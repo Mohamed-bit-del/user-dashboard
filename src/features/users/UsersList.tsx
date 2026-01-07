@@ -16,6 +16,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../hooks';
 import {
   fetchUsers,
+  selectAllUsers,
   selectPaginatedUsers,
   selectUsersMeta,
   setCurrentPage,
@@ -26,6 +27,7 @@ import UserModal from './UserModal';
 
 export default function UsersList() {
   const dispatch = useAppDispatch();
+  const allUsers = useAppSelector(selectAllUsers);
   const users = useAppSelector(selectPaginatedUsers);
   const meta = useAppSelector(selectUsersMeta);
 
@@ -35,12 +37,13 @@ export default function UsersList() {
     void dispatch(fetchUsers());
   }, [dispatch]);
 
+  // Load users on first render only if the list is empty
   useEffect(() => {
-    // Only fetch if we have no users and we're not already loading
-    if (meta.total === 0 && !meta.loading) {
+    if (allUsers.length === 0 && !meta.loading) {
       void dispatch(fetchUsers());
     }
-  }, [dispatch, meta.total, meta.loading]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Only run on mount - check initial state
 
   const totalPages = Math.ceil(meta.filteredTotal / meta.pageSize) || 1;
 
