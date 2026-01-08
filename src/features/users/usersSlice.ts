@@ -16,8 +16,11 @@ type ApiUser = {
   phone: string;
   picture: { thumbnail: string; medium: string; large: string };
   location: {
+    street: { number: number; name: string };
     city: string;
+    state: string;
     country: string;
+    postcode: string | number;
   };
 };
 
@@ -29,6 +32,9 @@ export type User = {
   avatar: string;
   city: string;
   country: string;
+  street: string;
+  state: string;
+  postcode: string;
 };
 
 type UsersState = {
@@ -65,6 +71,9 @@ export const fetchUsers = createAsyncThunk<
       avatar: u.picture.medium,
       city: u.location.city,
       country: u.location.country,
+      street: `${u.location.street.number} ${u.location.street.name}`,
+      state: u.location.state,
+      postcode: String(u.location.postcode),
     }));
 
     return users;

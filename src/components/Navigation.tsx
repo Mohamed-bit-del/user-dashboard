@@ -19,11 +19,6 @@ export default function Navigation() {
     (state) => state.auth.isAuthenticated,
   );
 
-  // Don't render navigation on login page
-  if (!isAuthenticated || location.pathname === '/login') {
-    return null;
-  }
-
   const handleLogout = useCallback(() => {
     dispatch(logout());
     navigate('/login', { replace: true });
@@ -35,6 +30,11 @@ export default function Navigation() {
     },
     [navigate],
   );
+
+  // Don't render navigation on login page or when not authenticated
+  if (!isAuthenticated || location.pathname === '/login') {
+    return null;
+  }
 
   return (
     <AppBar position="static" elevation={1}>
